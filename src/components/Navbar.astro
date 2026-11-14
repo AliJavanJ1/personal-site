@@ -1,0 +1,47 @@
+---
+import Icon from "@/components/Icon.astro";
+import { SITE } from "@/data/portfolio";
+
+const NAV_ITEMS = [
+  { label: "Focus", href: "#focus" },
+  { label: "Experience", href: "#experience" },
+  { label: "Work", href: "#projects" },
+  { label: "Skills", href: "#skills" },
+] as const;
+---
+
+<header class="sticky top-0 z-40 border-b border-border/60 bg-background/80 backdrop-blur-md">
+  <div class="mx-auto flex h-14 max-w-5xl items-center justify-between px-6">
+    <a
+      href="#top"
+      class="inline-flex items-center gap-2.5 font-mono text-xs font-semibold tracking-wider text-foreground transition-opacity hover:opacity-80"
+    >
+      <span class="flex h-6 w-6 items-center justify-center rounded-md border border-border bg-card text-[11px] font-bold">
+        AJ
+      </span>
+      <span class="hidden sm:inline">{SITE.shortTitle}</span>
+    </a>
+
+    <nav aria-label="Primary" class="flex items-center gap-5 sm:gap-7">
+      {
+        NAV_ITEMS.map((item) => (
+          <a
+            href={item.href}
+            class="font-mono text-xs text-muted-foreground transition-colors hover:text-foreground"
+          >
+            {item.label}
+          </a>
+        ))
+      }
+      <a
+        href={SITE.github}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="GitHub"
+        class="text-muted-foreground transition-colors hover:text-foreground"
+      >
+        <Icon name="github" class="h-4 w-4" />
+      </a>
+    </nav>
+  </div>
+</header>

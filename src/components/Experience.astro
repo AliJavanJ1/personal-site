@@ -1,0 +1,73 @@
+---
+import Icon from "@/components/Icon.astro";
+import LinkPills from "@/components/LinkPills.astro";
+import { EXPERIENCES } from "@/data/portfolio";
+
+const KIND_ICON = {
+  research: "flask",
+  work: "briefcase",
+  engineering: "terminal",
+} as const;
+---
+
+<section id="experience" class="scroll-mt-20 border-t border-border/50 px-6 py-20 md:py-24">
+  <div class="mx-auto max-w-5xl" data-reveal>
+    <div class="mb-12 flex flex-col gap-3">
+      <span class="font-mono text-xs uppercase tracking-widest text-muted-foreground">
+        02 / Track Record
+      </span>
+      <h2 class="text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
+        Experience &amp; Research
+      </h2>
+    </div>
+
+    <div class="relative ml-4 space-y-12 border-l border-border pl-8 md:ml-5 md:pl-10">
+      {
+        EXPERIENCES.map((exp) => (
+          <article class="relative">
+            <div class="absolute -left-[53px] mt-0.5 flex h-10 w-10 items-center justify-center rounded-full border border-border bg-background text-muted-foreground md:-left-[61px]">
+              <Icon name={KIND_ICON[exp.kind]} class="h-4 w-4" />
+            </div>
+
+            <div class="mb-4 flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between">
+              <div>
+                <h3 class="text-xl font-semibold tracking-tight text-foreground">
+                  {exp.role}
+                </h3>
+                <p class="mt-1 text-sm font-medium text-muted-foreground">
+                  <span class="text-foreground/90">{exp.organization}</span>
+                  {exp.context && (
+                    <>
+                      <span class="mx-2 text-border">•</span>
+                      <span>{exp.context}</span>
+                    </>
+                  )}
+                </p>
+              </div>
+              <span class="inline-flex w-fit shrink-0 items-center rounded-full border border-border bg-card px-3 py-1 font-mono text-xs text-muted-foreground">
+                {exp.date}
+              </span>
+            </div>
+
+            <ul class="space-y-2.5 text-sm leading-relaxed text-muted-foreground">
+              {exp.description.map((bullet) => (
+                <li class="flex items-start gap-2.5">
+                  <span class="mt-0.5 font-mono text-muted-foreground/60">
+                    ▹
+                  </span>
+                  <span>{bullet}</span>
+                </li>
+              ))}
+            </ul>
+
+            {exp.links && exp.links.length > 0 && (
+              <div class="mt-4">
+                <LinkPills links={exp.links} variant="timeline" />
+              </div>
+            )}
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</section>

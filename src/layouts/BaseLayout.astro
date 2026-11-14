@@ -1,0 +1,114 @@
+---
+import "@/styles/global.css";
+import Analytics from "@vercel/analytics/astro";
+import SpeedInsights from "@vercel/speed-insights/astro";
+import { SITE } from "@/data/portfolio";
+
+interface Props {
+  title?: string;
+  description?: string;
+  image?: string;
+}
+
+const {
+  title = SITE.title,
+  description = SITE.description,
+  image = "/og-image.png",
+} = Astro.props;
+
+const canonicalUrl = new URL(Astro.url.pathname, Astro.site ?? SITE.url).href;
+const ogImageUrl = new URL(image, Astro.site ?? SITE.url).href;
+
+const personSchema = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: SITE.shortTitle,
+  url: SITE.url,
+  sameAs: [SITE.github, SITE.linkedin],
+  email: `mailto:${SITE.email}`,
+  jobTitle: "AI Researcher & Engineer",
+  alumniOf: [
+    {
+      "@type": "CollegeOrUniversity",
+      name: "Université Paris Dauphine - PSL",
+    },
+    {
+      "@type": "CollegeOrUniversity",
+      name: "Sharif University of Technology",
+    },
+  ],
+  knowsAbout: [
+    "Large Language Models",
+    "Reinforcement Learning",
+    "Imitation Learning",
+    "Behavior Foundation Models",
+    "Machine Learning Systems",
+  ],
+};
+---
+
+<!doctype html>
+<html lang="en" class="dark scroll-smooth">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="generator" content={Astro.generator} />
+    <meta name="theme-color" content="#0a0a0c" />
+
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="canonical" href={canonicalUrl} />
+
+    <title>{title}</title>
+    <meta name="description" content={description} />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={SITE.shortTitle} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content={ogImageUrl} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImageUrl} />
+
+    <script
+      type="application/ld+json"
+      is:inline
+      set:html={JSON.stringify(personSchema)}
+    />
+
+    <script is:inline>
+      document.documentElement.classList.add("js-ready");
+    </script>
+  </head>
+  <body class="min-h-screen bg-background text-foreground">
+    <slot />
+    <Analytics />
+    <SpeedInsights />
+
+    <script is:inline>
+      const els = document.querySelectorAll("[data-reveal]");
+      if ("IntersectionObserver" in window && els.length > 0) {
+        const observer = new IntersectionObserver(
+          (entries) => {
+            for (const entry of entries) {
+              if (entry.isIntersecting) {
+                entry.target.classList.add("is-visible");
+                observer.unobserve(entry.target);
+              }
+            }
+          },
+          { rootMargin: "-40px 0px", threshold: 0.05 },
+        );
+        for (const el of els) observer.observe(el);
+      } else {
+        for (const el of els) el.classList.add("is-visible");
+      }
+    </script>
+  </body>
+</html>

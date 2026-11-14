@@ -1,30 +1,22 @@
 ---
-import Hero from '@/components/Hero';
-import Experience from '@/components/Experience';
-import Skills from '@/components/Skills';
-import Projects from '@/components/Projects';
-import Footer from '@/components/Footer';
-import '@/styles/global.css'; 
-import Analytics from '@vercel/analytics/astro';
+import CurrentFocus from "@/components/CurrentFocus.astro";
+import Experience from "@/components/Experience.astro";
+import Footer from "@/components/Footer.astro";
+import Hero from "@/components/Hero";
+import Navbar from "@/components/Navbar.astro";
+import Projects from "@/components/Projects.astro";
+import Skills from "@/components/Skills.astro";
+import BaseLayout from "@/layouts/BaseLayout.astro";
 ---
 
-<html lang="en" className="scroll-smooth">
-  <head>
-    <meta charset="utf-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <meta name="viewport" content="width=device-width" />
-    <meta name="generator" content={Astro.generator} />
-    <title>Ali Javani | AI Researcher & Engineer</title>
-  </head>
-  <body className="bg-zinc-950 selection:bg-zinc-800 selection:text-zinc-50">
-    <main>
-      <Hero client:load />
-      <Experience client:load />
-      <Skills client:load />
-      <Projects client:load />
-    </main>
-    
-    <Footer />
-    <Analytics />
-  </body>
-</html>
+<BaseLayout>
+  <Navbar />
+  <main>
+    <Hero client:load />
+    <CurrentFocus />
+    <Experience />
+    <Projects />
+    <Skills />
+  </main>
+  <Footer />
+</BaseLayout>

@@ -1,0 +1,45 @@
+---
+import Icon from "@/components/Icon.astro";
+import type { ExternalLink } from "@/data/portfolio";
+
+interface Props {
+  links: ExternalLink[];
+  variant?: "card" | "timeline";
+  codeIcon?: "code" | "github";
+}
+
+const { links, variant = "card", codeIcon = "code" } = Astro.props;
+
+const ICON_MAP = {
+  code: codeIcon,
+  slides: "slides",
+  report: "book",
+  course: "external",
+  external: "external",
+} as const;
+---
+
+<div class="flex flex-wrap gap-2">
+  {
+    links.map((link) => {
+      const external = link.href.startsWith("http");
+      const iconName = ICON_MAP[link.kind ?? "external"];
+      const bgClass =
+        variant === "timeline"
+          ? "bg-card px-3 text-foreground/85"
+          : "bg-background px-2.5 text-foreground/80";
+
+      return (
+        <a
+          href={link.href}
+          target={external ? "_blank" : undefined}
+          rel={external ? "noopener noreferrer" : undefined}
+          class={`inline-flex items-center gap-1.5 rounded-md border border-border py-1 font-mono text-xs transition-colors hover:bg-accent hover:text-foreground ${bgClass}`}
+        >
+          <Icon name={iconName} class="h-3.5 w-3.5" />
+          <span>{link.label}</span>
+        </a>
+      );
+    })
+  }
+</div>

@@ -1,0 +1,37 @@
+# Ali Javani
+
+> AI Researcher & Engineer focused on Large Language Models (LLMs), Reinforcement Learning, Imitation Learning, and ML Systems.
+
+## Profile
+- Website: https://alijavani.vercel.app
+- GitHub: https://github.com/AliJavanJ1
+- LinkedIn: https://www.linkedin.com/in/ali-javani-aj/
+- Email: aj.ali.javani@gmail.com
+
+## Education
+- M.Sc. in Artificial Intelligence, Systems, Data (IASD) — Université Paris Dauphine – PSL (Oct 2025 – Oct 2026) · PRAIRIE Excellence Scholar
+- B.Sc. in Computer Engineering — Sharif University of Technology (2018 – 2024)
+
+## Current Focus
+- Recently completed M.Sc. IASD with final research memoir defense.
+- Auditing Stanford CS336 (Language Modeling from Scratch: https://cs336.stanford.edu/), covering BPE tokenization, Transformer architectures, GPU kernels/parallelism, scaling laws, pre-training data curation, and SFT/RL post-training; currently implementing Assignment 1 (Basics) from scratch.
+- Exploring opportunities broadly across LLM and/or RL research and engineering.
+
+## Flagship Research — M.Sc. Memoir
+- Title: Approaches for Imitation Learning: State-Occupancy Matching & Forward–Backward Representations (Supervised by Prof. Olivier Cappé, Université Paris Dauphine – PSL)
+- Report PDF: https://github.com/AliJavanJ1/il-memoir-reproduction/blob/main/report/report.pdf
+- Reproduction Code: https://github.com/AliJavanJ1/il-memoir-reproduction
+- Live Presentation (Slidev): https://alijavanj1.github.io/il-memoir-presentation/
+- Presentation Repository: https://github.com/AliJavanJ1/il-memoir-presentation
+- Summary: Unified reward-free occupancy matching (f-IRL, f-PG) and Forward–Backward (FB) models (ER_FB, DM_FB); resolved 20+ literature discrepancies, derived exact discounted f-PG causal gradients; proved finite-rank obstruction (d < rank P~) barring exact rank-16 FB in 40/49-state mazes, softmax temperature bounds replacing greedy optimality, and non-greedy DM_FB loss expansion; benchmarked f-PG vs. FB across finite and continuous mazes explaining failure modes via rank limits, DM_FB objective–policy divergence, KDE wall leakage, and Gram collapse; built a reproducible PyTorch pipeline (165 runs, 366 tests) with 62 provenance audit rules (31,749 automated checks; 0 errors) & claim checks.
+
+## Experience
+- Research Intern (Quantized ML on FPGA) — CERN (July 2025 – Sept 2025): LHCb PicoCal mixed-precision Autoencoder (32 to 2 latents), QAT via QKeras and hls4ml onto radiation-hardened FPGAs at O(10) ns latency, Dying ReLU mitigation for 4x encoder reduction.
+- Research Assistant (ML in Finance) — RiskLab, University of Toronto (Dec 2023 – Jun 2024): Volatility-enhanced financial ML labeling, stability selection, VIX-driven conditional correlations via GRF, RiskLabAI (PyPI) open-source contributions.
+- Quantitative Researcher & Co-Founder — Wave Technologies (Sept 2021 – Nov 2022): Distributed PyTorch training platform, Transformer/LSTM/Autoencoder multi-horizon forecasting, portfolio optimization, Python–MQL bridge.
+- Back-end Developer Intern — Divar (Jun 2021 – Sept 2021): Python/Django microservices, Kubernetes/Docker, Redis/Celery async queues, CI/CD.
+
+## Selected Projects
+- WeCare Recommender Systems (#1 ranked M2 IASD 2025): https://github.com/AliJavanJ1/wecare-2025-recommender-systems | https://www.lamsade.dauphine.fr/~testplatform/prds-a1/results/2025102202.html
+- Nucleus Sampling LLM Engine: https://github.com/AliJavanJ1/nucleus-sampling-llm-project-iasd-2025
+- Agentic Zork (ReAct LLM agent): https://github.com/AliJavanJ1/agentic-zork
